@@ -22,3 +22,12 @@ AI model to answer business questions.
 - Integrate a local AI model.
 - Build an AI analytics agent.
 - Provide business insights through an API and dashboard.
+
+## Dataset
+
+Source: UCI Online Retail Dataset
+
+https://archive.ics.uci.edu/dataset/352/online+retail
+
+A sample of 100 records is included in data/sample/.
+The complete dataset is stored locally and is not committed.
