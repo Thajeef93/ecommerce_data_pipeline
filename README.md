@@ -31,3 +31,32 @@ https://archive.ics.uci.edu/dataset/352/online+retail
 
 A sample of 100 records is included in data/sample/.
 The complete dataset is stored locally and is not committed.
+
+## SQL Analytics using PostgreSQL
+
+Successfully completed SQL analysis on 524,878 cleaned e-commerce transaction records.
+
+### Business Insights
+
+1. **Top country by revenue:** United Kingdom
+2. **Top product by revenue:** Dotcom Postage
+3. **Top product by quantity sold:** Paper Craft
+4. **Highest-revenue month:** December 2010
+5. **Highest-spending customer:** Customer ID 14646
+
+### Business Performance Metrics
+
+| Metric | Result |
+|---|---:|
+| Total orders | 19,960 |
+| Total sales revenue | £10,642,110.80 |
+| Average order value | £533.17 |
+
+### SQL Skills Demonstrated
+
+- GROUP BY and ORDER BY
+- SUM, COUNT, AVG
+- DATE_TRUNC and TO_TIMESTAMP
+- Subqueries
+- NULL handling
+- Revenue and customer analysis
