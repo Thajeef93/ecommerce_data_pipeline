@@ -39,7 +39,14 @@ def load_data():
 
     # Read cleaned data
     print("Reading cleaned dataset...")
-    df = pd.read_csv(file_path)
+    df = pd.read_csv(
+        file_path,
+        dtype={
+            "InvoiceNo": "string",
+            "StockCode": "string"
+        },
+        low_memory=False
+    )
 
     # Create PostgreSQL connection
     database_url = URL.create(
