@@ -246,3 +246,66 @@ try:
 
 except Exception as error:
     st.error(f"Unable to load top products: {error}")
+
+
+# -----------------------------------
+# AI-Powered Business Assistant
+# -----------------------------------
+
+st.header("🤖 AI Business Assistant")
+
+st.write(
+    "Ask questions about your e-commerce data "
+    "using your local AI model (Qwen3 4B)."
+)
+
+user_question = st.text_input(
+    "Ask your business question:",
+    placeholder="e.g. Which country generates the highest revenue?"
+)
+
+if st.button("Ask AI"):
+
+    if user_question.strip():
+
+        from src.ai_agent import ask_database, explain_results
+
+        with st.spinner("AI is analysing your data..."):
+
+            try:
+                results = ask_database(user_question)
+
+                st.subheader("📊 Database Results")
+                # Format customer IDs without decimal places
+                if "CustomerID" in results.columns:
+                    results["CustomerID"] = (
+                        results["CustomerID"].astype("Int64")
+                    )
+
+                # Format monetary values in GBP
+                for column in results.columns:
+                    if column.lower() in [
+                        "totalspending",
+                        "revenue",
+                        "totalsales"
+                    ]:
+                        results[column] = results[column].apply(
+                            lambda value: f"£{value:,.2f}"
+                        )
+
+                st.dataframe(results, use_container_width=True)
+
+                st.subheader("💡 AI Business Explanation")
+
+                explanation = explain_results(
+                    user_question,
+                    results
+                )
+
+                st.write(explanation)
+
+            except Exception as error:
+                st.error(f"AI Assistant Error: {error}")
+
+    else:
+        st.warning("Please enter a question first.")
